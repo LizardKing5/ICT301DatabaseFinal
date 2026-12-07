@@ -1,0 +1,39 @@
+At the end of all this, combine each subfolder into one big folder, keep includes separate though. 
+
+This will let me have a more (less) organized folder.
+
+
+example SQL create table: 
+
+Clothes ID PRIMARY KEY, Names of garments, description, plays, actor owner as ID FOREIGN KEY, 
+
+CREATE TABLE shoes(
+	shoesID INT AUTO_INCREMENT PRIMARY KEY,
+
+	shoesName VARCHAR(64), 
+	shoesNote VARCHAR(256),
+	shoesInPlay VARCHAR(64),
+
+	shoesOwnerID INT(9),
+
+	FOREIGN KEY (shoesOwnerID) REFERENCES actor(actorID)
+);
+
+
+CREATE TABLE Orders (
+    PersonID int,
+    FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+);
+
+
+Maybe the better way to include multiple actors is just to have a list be added with each actor optionally having an assigned shop or NULL value.
+
+If I want a foreign key to the theaters in the plays table, I have to make theaters first, or add it as a foreign key later.
+
+
+I could implement a way to add a link to each actor's measurements on each actor's row in a the actor index, but I don't really feel like it.
+
+Add a new column, make it link to the measurements that links with the ?measurementID=$actorOwnerID or something like that, making it only display that one actor's measurements. I could ask chatGPT for help. I will only do this if I have completed everything else by 8pm tomorrow. 
+
+This applies for Clothes, Shoes, and Accessories too
+
